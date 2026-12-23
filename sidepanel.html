@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASCII 雲端企鵝樂園</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090d16;
+      color: #38bdf8;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 12px;
+      padding: 10px;
+      line-height: 1.45;
+    }
+    .top-bar {
+      border: 1px solid #1e3a5f;
+      background: #0f172a;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .header-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #7dd3fc;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .col-panel {
+      border: 1px solid #1e3a5f;
+      background: #0f172a;
+      padding: 9px;
+      border-radius: 4px;
+      min-width: 0;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #7dd3fc;
+      border-bottom: 1px dashed #1e3a5f;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+    .btn {
+      background: #0c4a6e;
+      color: #e0f2fe;
+      border: 1px solid #38bdf8;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      border-radius: 3px;
+      width: 100%;
+      margin-top: 5px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .btn:hover { background: #0284c7; }
+    .btn.active {
+      background: #059669;
+      border-color: #34d399;
+      color: #fff;
+    }
+    .btn.danger {
+      background: #450a0a;
+      border-color: #f87171;
+      color: #fca5a5;
+    }
+    .btn.danger:hover { background: #7f1d1d; }
+    .btn-drive {
+      background: #1e293b;
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+    .btn-drive:hover { background: #334155; }
+    .density-group {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .density-group .btn {
+      flex: 1;
+      padding: 5px 2px;
+    }
+    .control-group {
+      margin-bottom: 12px;
+    }
+    .label {
+      color: #bae6fd;
+      font-weight: bold;
+      margin-bottom: 3px;
+      display: block;
+    }
+    .hint {
+      color: #94a3b8;
+      font-size: 11px;
+    }
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .species-badge {
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid #334155;
+      color: #64748b;
+      background: #020617;
+    }
+    .species-badge.unlocked {
+      border-color: #38bdf8;
+      color: #e0f2fe;
+      background: #0c4a6e;
+    }
+    .penguin-card {
+      border: 1px dashed #334155;
+      padding: 7px;
+      margin-bottom: 8px;
+      background: #020617;
+      border-radius: 4px;
+    }
+    .penguin-card.crowned {
+      border: 1px solid #facc15;
+      background: rgba(66, 32, 6, 0.35);
+    }
+    .penguin-card.aurora {
+      border: 1px solid #00f5d4;
+      background: rgba(6, 78, 59, 0.28);
+    }
+    .penguin-card.ningen {
+      border: 1px solid #ff2e93;
+      background: rgba(131, 24, 67, 0.32);
+    }
+    .ascii-preview {
+      white-space: pre;
+      font-size: 11px;
+      line-height: 1.15;
+      margin: 5px 0;
+      padding: 5px;
+      background: #090d16;
+      overflow-x: auto;
+    }
+    .card-actions {
+      display: flex;
+      gap: 4px;
+      margin-top: 5px;
+    }
+    .card-actions .btn {
+      margin-top: 0;
+      padding: 4px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-row">
+      <span class="header-title">🐧 ASCII 雲端企鵝樂園</span>
+      <span id="userStatus" class="hint">離線暫存中</span>
+    </div>
+    <div class="top-row" style="flex-wrap: nowrap;">
+      <button id="loginBtn" class="btn" style="margin-top:0;">🔑 綁定 Google Drive</button>
+      <button id="openDriveBtn" class="btn btn-drive" style="margin-top:0;">🏔️ 開啟 Drive 企鵝樂園</button>
+    </div>
+  </div>
+
+  <div class="two-col-grid">
+    <!-- 左欄：系統設定與畫面控制 -->
+    <div class="col-panel">
+      <div class="section-title">⚙️ 畫面與生態設定</div>
+
+      <div class="control-group">
+        <span class="label">1. 網頁企鵝顯示開關</span>
+        <button id="toggleEnableBtn" class="btn active">● 顯示企鵝中（點擊隱藏）</button>
+        <div class="hint" style="margin-top:3px;">嫌畫面企鵝太多時，可一鍵關閉所有網頁的企鵝。</div>
+      </div>
+
+      <div class="control-group">
+        <span class="label">2. 畫面企鵝數量上限</span>
+        <div class="density-group">
+          <button class="btn density-btn" data-count="5">少量(5)</button>
+          <button class="btn density-btn" data-count="12">適中(12)</button>
+          <button class="btn density-btn" data-count="20">豐富(20)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="label">3. 即時畫面清理</span>
+        <button id="clearScreenBtn" class="btn danger">🧹 清空目前畫面企鵝</button>
+      </div>
+
+      <div class="control-group" style="margin-bottom:0;">
+        <span class="label">4. 當前分頁極地資訊</span>
+        <div id="tabBiomeInfo" class="hint" style="background:#020617; padding:6px; border-radius:3px; border:1px solid #1e293b;">
+          偵測中...
+        </div>
+      </div>
+    </div>
+
+    <!-- 右欄：我擁有的企鵝收藏 -->
+    <div class="col-panel">
+      <div class="section-title">
+        🎒 我的企鵝 (<span id="totalCount">0</span> | 👑<span id="crownCount">0</span>)
+      </div>
+
+      <div class="label" style="font-size:11px;">圖鑑收集進度：</div>
+      <div id="speciesBadges" class="badge-grid"></div>
+
+      <div id="sanctuaryList"></div>
+    </div>
+  </div>
+
+  <script src="shared_penguins.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

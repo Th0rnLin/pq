@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "ASCII 雲端企鵝樂園 (Google Drive Penguins)",
+  "version": "1.1.0",
+  "description": "在網頁與 Google 首頁用自動手套捕捉 Classic ASCII 可愛企鵝，並養在你的 Google Drive 首頁！",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "identity",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "開啟 ASCII 雲端企鵝樂園"
+  },
+  "oauth2": {
+    "client_id": "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.file",
+      "https://www.googleapis.com/auth/userinfo.email"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["https://drive.google.com/*"],
+      "js": ["shared_penguins.js", "content_sea.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://drive.google.com/*"],
+      "js": ["shared_penguins.js", "content_drive_tank.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
